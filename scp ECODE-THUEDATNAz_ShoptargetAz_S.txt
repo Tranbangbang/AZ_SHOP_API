@@ -1,0 +1,45 @@
+scp "E:\CODE-THUE\DATN\Az_Shop\target\Az_Shop-0.0.1-SNAPSHOT.jar" root@46.250.228.124:/home/tranbang/
+ssh root@46.250.228.124
+cd /home/tranbang/
+nohup java -jar Az_Shop-0.0.1-SNAPSHOT.jar > log.txt 2>&1 &
+tail -f log.txt
+
+ss -tulpn | grep :8089
+
+sudo nano /etc/nginx/sites-available/api.conf
+sudo nginx -t
+sudo systemctl reload nginx
+
+
+sudo nano /etc/systemd/system/azshop.service
+(Ctrl+O, Enter, Ctrl+X)
+sudo systemctl daemon-reload
+sudo systemctl enable azshop
+sudo systemctl start azshop
+sudo systemctl status azshop
+
+
+
+
+https://api.azshop168.vn/swagger-ui/index.html
+https://azshop168.vn
+
+
+
+ls /root/mysql_backups/
+
+gunzip /root/mysql_backups/AzShop_2025-09-24_0200.sql.gz
+
+
+mysql -u root -p AzShop < /root/mysql_backups/AzShop_2025-09-24_0200.sql
+
+
+mysql -u root -p
+USE AzShop;
+SHOW TABLES;
+
+
+
+
+Nhập kho đối tượng RMA đang báo lỗi
+
